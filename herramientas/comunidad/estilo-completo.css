@@ -1,0 +1,75 @@
+/* ============ COMUNIDAD · rendición completa (/comunidad) · piel sobre informe-scroll.html ============
+   Se agrega al final del CSS del informe (armar_completo.py). La paleta de los colores fijos ya se cambió en el armado
+   (oscuros → azul, crema → blanco, coral → celeste, verde y turquesa → los del manual); acá van las variables, la tipografía
+   y los detalles de marca que no son un simple cambio de color. Azul #006fe8 protagonista · verde #00e379 detalle · celeste #31c4f3 fondo. */
+
+:root{
+  --azul:#006fe8; --verde:#00e379; --celeste:#31c4f3;
+  --bg:#006fe8; --deep:#0057c9; --navy:#006fe8; --cream:#fff;
+  --fg:#fff; --fg-dim:#cfe3fb;
+  --green:#00e379; --teal:#31c4f3; --coral:#31c4f3;
+  --coral-ink:#006fe8; --green-ink:#006fe8; --teal-ink:#006fe8;
+  --line:rgba(255,255,255,.3);
+  --text:"DM Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  --tr:-.02em;
+}
+body{font-optical-sizing:none}
+
+/* barra superior: azul liso con el logo de Comunidad y el avance en verde */
+.bar,.bar.solid{background:var(--azul);-webkit-backdrop-filter:none;backdrop-filter:none}
+.bar:not(.solid) .bar-brand{opacity:1;pointer-events:auto}
+.bar-brand img{height:24px;width:auto}
+#prog{background:var(--verde)}
+
+/* sobretítulos: verde del manual (el detalle de la marca), con la rayita delante en los de pantalla */
+.eyebrow,.ts-eyebrow,.axis-name .kick,.ps-head .kick,.dev-kick,.giro-eb,.ps-kick,.pm2-head .kick,.pm2-eb,.eb{color:var(--verde)}
+
+/* último slide: lockup «Sigamos cambiando Neuquén · Comunidad» sobre blanco (el titular en degradé y el logo azul están hechos para fondo claro) */
+.endcard:not(.placa){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,6svh,72px);background:#fff}
+.endcard:not(.placa) .ec-titular{width:min(46vw,calc(52svh * 1.05),620px);height:auto}
+.endcard:not(.placa) .ec-logo{width:min(36vw,520px);height:auto}
+.eyebrow,.ts-eyebrow,.axis-name .kick,.giro-eb,.ps-kick,.dev-kick{opacity:1;font-weight:800;text-shadow:0 1px 12px rgba(0,40,110,.55)}
+.eyebrow::before,.ts-eyebrow::before,.giro-eb::before,.axis-name .kick::before{content:"";display:inline-block;vertical-align:middle;width:2.2em;height:.22em;margin:-.15em .8em 0 0;border-radius:4px;background:var(--verde)}
+
+/* pantallas con video en un marco (16-dic, a pedido): el fondo detrás va mucho más oscuro para que el video se destaque */
+section:has(video:not(.bgv)) .stage::after{background:rgba(0,16,48,.8)!important}
+/* «Neuquén vive» (#40–#45) no tiene .stage: el fondo pasa del azul pleno a azul noche */
+.nv,.nv-stage{background:radial-gradient(70% 60% at 12% 16%,rgba(0,111,232,.22),rgba(0,111,232,0) 70%),linear-gradient(160deg,#04163a,#020b22)!important}
+/* videos grandes sin epígrafe: sin el velo azul encima del cartel */
+.video.nocap::after{display:none}
+/* sin el logo «Neuquén vive», el título ocupa todo el ancho (16-dic) */
+.nv .nv-head .cl-title{grid-column:1/-1}
+
+/* #19 · segunda parada: mapa del empleo privado formal. Sin el zoom de las tarjetas (zoom:1) para que el mapa entre siempre en el alto */
+.step .card.empm{zoom:1!important}
+.card.light.huge.cons-card.bare.empm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(24px,4vw,96px);width:min(100%,1840px);max-width:none;margin-inline:auto;box-sizing:border-box;
+  padding:clamp(14px,1.6vw,32px) clamp(20px,3vw,64px);background:rgba(3,20,60,.86);border:1.5px solid var(--celeste);border-radius:28px 28px 28px 0;text-shadow:none}
+.empm-txt{min-width:0}
+.card.empm .say.big{font-weight:800;font-size:clamp(24px,min(2.8vw,6.4svh),62px);line-height:1.06}
+.empm-kpi{display:flex;flex-wrap:wrap;gap:clamp(16px,3.4vw,80px);margin-top:clamp(12px,3.6svh,44px)}
+.card.empm .empm-kpi .num{font-size:clamp(44px,min(6vw,12.5svh),136px);margin:0}
+.card.empm .empm-kpi .lbl{max-width:15em;font-size:clamp(15px,min(1.45vw,3svh),31px);margin-top:6px}
+.empm-bars{list-style:none;padding:0;margin:clamp(16px,5svh,62px) 0 0;display:grid;gap:clamp(8px,1.9svh,22px)}
+.empm-bars li{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.2em;align-items:center;column-gap:.7em;font-weight:700;font-size:clamp(15px,min(1.6vw,3.2svh),34px)}
+.empm-bars i{display:block;height:.7em;border-radius:99px;width:max(.3em,calc(var(--v) * 100%));background:rgba(255,255,255,.55)}
+.empm-bars b{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.empm-bars .nq i{background:var(--verde)} .empm-bars .nq b,.empm-bars .nq span{color:var(--verde)}
+.empm-bars .rn i{background:rgba(0,227,121,.55)}
+.empm-sub{margin:clamp(10px,2.6svh,30px) 0 0;font-weight:700;font-size:clamp(18px,min(2vw,4.2svh),44px);line-height:1.15}
+.empm-vs{margin:clamp(8px,1.4svh,16px) 0 0;display:inline-block;padding:.34em .8em;border:2px solid var(--verde);border-radius:999px 999px 999px 0;font-weight:700;font-size:clamp(17px,min(2.1vw,4.4svh),46px);line-height:1.15}
+.empm-vs span{color:var(--fg-dim);font-weight:500}
+.empm-vs b{font-weight:900;color:var(--verde)}
+.empm-map{display:block;height:calc(100svh - 180px);width:auto;aspect-ratio:820/1625;max-width:100%;overflow:visible}
+.empm-map .pv{fill:rgba(255,255,255,.17);stroke:rgba(255,255,255,.6);stroke-width:2.2;stroke-linejoin:round}
+.empm-map .pv.neuquen{fill:var(--verde);stroke:#fff;stroke-width:4}
+.empm-map .pv.rionegro{fill:rgba(0,227,121,.5)}
+.empm-map .pv.tucuman{fill:rgba(255,255,255,.34)}
+.empm-map .pt{fill:#fff;font:700 35px var(--text);text-anchor:middle;paint-order:stroke;stroke:rgba(3,20,60,.85);stroke-width:6px;stroke-linejoin:round}
+.empm-map .pt.neuquen{font-weight:900;font-size:50px;stroke-width:12px;fill:var(--verde)}
+.empm-map .pt.rionegro{font-weight:900;font-size:38px}
+.empm-map .pt.caba,.empm-map .pt.tdf{text-anchor:start}
+@media (max-width:760px){
+  .card.light.huge.cons-card.bare.empm{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  .empm-map{height:auto;width:min(70vw,290px);margin-inline:auto}
+  .empm-map .pt{font-size:36px}
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+/*FUENTES*/
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+body{font-family:'ManropeNQN',sans-serif;font-weight:700;font-kerning:normal;color:#FDF3E0}
+.scrim{position:absolute;inset:0;opacity:0;
+  background:linear-gradient(18deg,rgba(3,24,32,.90) 0%,rgba(3,24,32,.74) 28%,rgba(3,24,32,.34) 52%,rgba(3,24,32,0) 72%)}
+.bloque{position:absolute;left:110px;bottom:96px;text-shadow:0 3px 24px rgba(3,24,32,.55)}
+.l{display:block;white-space:nowrap;overflow:hidden;padding:.06em .3em .12em;margin:-.06em -.3em -.12em;line-height:1.14}
+.l>span{display:inline-block;transform:translateY(125%)}
+.m{display:inline-block;margin:0 .07em;position:relative;isolation:isolate;text-shadow:none}
+.m::before{content:"";position:absolute;z-index:-1;left:-.12em;right:-.12em;top:.04em;bottom:-.04em;background:var(--c);
+  border-radius:.08em .08em .36em .08em;transform:scaleX(var(--k,0));transform-origin:left}
+.teal{--c:#0A8F97}.coral{--c:#D4493D}.verde{--c:#4C8636}
+#a .l{font-size:104px;font-weight:800;letter-spacing:-.03em}
+#a .sub{margin-top:10px}
+#a .sub .l{font-size:48px;font-weight:700;letter-spacing:-.015em}
+#a .txt{margin-top:44px}
+#a .txt .l{font-size:50px;letter-spacing:-.025em;line-height:1.24}
+#a .txt .p{margin-top:16px}
+#d{font-size:58px;letter-spacing:-.025em}
+#d .l:first-child{font-weight:500}
+</style>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="bloque" id="a">
+  <span class="l" data-in="0.05"><span>Paseo Curi Leuvú</span></span>
+  <div class="sub"><span class="l" data-in="0.18"><span><b class="m teal" data-mk="0.55">Chos Malal</b></span></span></div>
+  <div class="txt">
+    <span class="l" data-in="0.30"><span>Avanzamos con la ejecución de <b class="m teal" data-mk="1.10">1 km</b></span></span>
+    <span class="l" data-in="0.40"><span>de este nuevo espacio</span></span>
+    <div class="p">
+      <span class="l" data-in="0.50"><span>Y proyectamos sumar <b class="m coral" data-mk="1.90">800 metros</b> adicionales,</span></span>
+      <span class="l" data-in="0.60"><span>completando así un paseo costero de <b class="m verde" data-mk="2.70">4 kilómetros.</b></span></span>
+    </div>
+  </div>
+</div>
+
+<div class="bloque" id="d">
+  <span class="l" data-in="7.00"><span>La obra contará con</span></span>
+  <span class="l" data-in="7.14"><span><b class="m teal" data-mk="8.10">pavimentación</b>, <b class="m coral" data-mk="13.45">sanitarios</b>,</span></span>
+  <span class="l" data-in="7.28"><span><b class="m verde" data-mk="15.60">miradores</b> y un moderno</span></span>
+  <span class="l" data-in="7.42"><span><b class="m teal" data-mk="19.90">polo gastronómico.</b></span></span>
+</div>
+
+<script>
+// [id, entra, sale]  (segundos del video; «sale» = empieza a irse, tarda .35 s)
+const BLOQUES = [['a', 0, 6.00], ['d', 7.00, 21.70]];
+const clamp = v => Math.max(0, Math.min(1, v));
+const out = v => 1 - Math.pow(1 - clamp(v), 4);
+const io = v => { v = clamp(v); return v < .5 ? 4*v*v*v : 1 - Math.pow(-2*v + 2, 3) / 2; };
+window.render = t => {
+  for (const [id, de, a] of BLOQUES) {
+    const el = document.getElementById(id);
+    const sal = io((t - a) / .35);
+    el.style.visibility = t >= de && sal < 1 ? 'visible' : 'hidden';
+    el.style.opacity = 1 - sal;
+    el.style.transform = `translateY(${-34 * sal}px)`;
+  }
+  // el velo queda parejo de punta a punta del texto (0–22 s)
+  document.getElementById('scrim').style.opacity = out(t / .6) * (1 - io((t - 21.7) / .35));
+  for (const l of document.querySelectorAll('.l')) {
+    const p = out((t - +l.dataset.in) / .75);
+    l.firstElementChild.style.transform = `translateY(${(1 - p) * 125}%)`;
+    l.style.overflow = p > .999 ? 'visible' : 'hidden';
+  }
+  for (const m of document.querySelectorAll('[data-mk]'))
+    m.style.setProperty('--k', io((t - +m.dataset.mk) / .5));
+};
+</script>

@@ -61,7 +61,7 @@ function connect(url) {
 }
 
 // fotos que rotan (fichas de Rutas, natatorio): se dejan quietas con el mismo evento que las pausa con el mouse
-const FREEZE = `(()=>{let k=0;document.querySelectorAll('.cl-tile.multi,.nv-rot').forEach(t=>{try{t.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));k++}catch(e){}});return k})()`;
+const FREEZE = `(()=>{let k=0;if(document.querySelector('.vv')){/* /varvarco: sin movimiento de cámara y con la primera foto de cada fundido */const st=document.createElement('style');st.textContent='.vv-fade img{transition:none!important;opacity:0!important}.vv-fade img:first-of-type{opacity:1!important;z-index:1!important}.vv-bg img,.vv-media img{animation:none!important;transform:none!important}.vv-razones .vv-cont>*{animation:none!important;opacity:1!important;translate:none!important}';document.head.appendChild(st);k++}document.querySelectorAll('.cl-tile.multi,.nv-rot').forEach(t=>{try{t.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));k++}catch(e){}});return k})()`;
 
 // texto visible palabra por palabra: [palabra, left, top, ancho, alto, tamaño de fuente, escala horizontal (%) contra Arial]
 const TEXTS = `(()=>{
@@ -173,6 +173,21 @@ for (let n = FROM; n <= TO; n++) {
       return JSON.stringify(vs.map(v=>({t:v.currentTime,rs:v.readyState,paused:v.paused})));
     })()` });
     console.log('  seek0:', sk.result.value);
+    await sleep(900);
+  }
+  // SEEKEND='<selector>': los videos que coinciden se frenan en su último cuadro (pantallas de /varvarco que son solo un video: la placa terminada)
+  if (process.env.SEEKEND) {
+    const sk = await cdp.send('Runtime.evaluate', { returnByValue: true, awaitPromise: true, expression: `(async()=>{
+      const vs=[...document.querySelectorAll(${JSON.stringify(process.env.SEEKEND)})];
+      for(const v of vs){
+        v.play=()=>Promise.resolve(); v.pause();
+        for(let i=0;i<60&&!(isFinite(v.duration)&&v.duration>0);i++) await new Promise(r=>setTimeout(r,200));
+        await new Promise(res=>{ const h=()=>{v.removeEventListener('seeked',h);res()}; v.addEventListener('seeked',h); v.currentTime=Math.max(0,v.duration-0.08); setTimeout(res,4000) });
+      }
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      return JSON.stringify(vs.map(v=>({t:v.currentTime,d:v.duration,rs:v.readyState,paused:v.paused})));
+    })()` });
+    console.log('  seekend:', sk.result.value);
     await sleep(900);
   }
   const mr = await cdp.send('Runtime.evaluate', { expression: METRICS, returnByValue: true });

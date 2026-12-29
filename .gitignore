@@ -10,3 +10,6 @@
 /scroll/*
 !/scroll/*.html
 .DS_Store
+
+# videos exportados de los reels (80 MB): no van al repo
+/herramientas/reels/salida/

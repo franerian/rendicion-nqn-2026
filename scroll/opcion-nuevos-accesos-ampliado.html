@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Opción · nuevos accesos ampliado</title>
+<meta name="description" content="Opción del mapa «Ya están en marcha los nuevos accesos» con el plano ampliado al norte hasta la RP 51 (borrador para evaluar).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+/* Página aparte: no es una pantalla del informe ni entra al PDF/ZIP. Compara la lámina vigente de #32 con la opción de plano ampliado. */
+:root{
+  --bg:#06202A; --deep:#031820; --navy:#03394D; --cream:#FDF3E0; --dim:#A8B9BA;
+  --coral:#EB6458; --teal:#05AEB5; --green:#2FA36C; --sun:#F5C518;
+  --line:rgba(253,243,224,.22);
+  --text:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 17px/1.5 var(--text);letter-spacing:-.025em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,p,ul,figure{margin:0}
+a{color:inherit}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+.bar{position:sticky;top:0;z-index:5;background:rgba(6,32,42,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding-block:10px}
+.bar b{font-weight:800;font-size:15px;letter-spacing:.02em;margin-right:auto}
+.bar a{font-weight:700;font-size:14px;text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.bar a:hover{border-color:var(--cream)}
+
+.head{padding-block:clamp(36px,6vw,72px) 8px}
+.eb{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1{font-weight:800;font-size:clamp(34px,5.2vw,64px);line-height:1.03;letter-spacing:-.035em;margin-top:10px;text-wrap:balance}
+.lead{max-width:66ch;margin-top:16px;font-size:clamp(17px,1.5vw,20px);color:var(--dim)}
+.lead b{color:var(--cream);font-weight:700}
+
+.opt{padding-block:clamp(30px,5vw,56px) 0;scroll-margin-top:56px}
+.opt h2{font-weight:800;font-size:clamp(26px,3.2vw,40px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.opt h2 span{color:var(--c,var(--teal))}
+.opt .sub{max-width:72ch;margin-top:8px;color:var(--dim)}
+.frame{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--deep)}
+.frame a{display:block}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;font-size:15px;line-height:1.4}
+.notes div{border-top:3px solid var(--c);padding-top:8px;color:var(--dim)}
+.notes b{display:block;color:var(--cream);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{margin-top:40px;padding-block:18px 60px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+@media (max-width:900px){.notes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap gut">
+  <b>Nuevos accesos · opción</b>
+  <a href="#ampliado">Plano ampliado</a>
+  <a href="#vigente">Vigente (#32)</a>
+</div></header>
+
+<main class="wrap gut">
+<section class="head">
+  <p class="eb">Plan vial · Obras en la ciudad</p>
+  <h1>El mapa de los nuevos accesos, ampliado hasta la RP 51</h1>
+  <p class="lead">Se abre el plano hacia el norte para que entren completos los dos tramos que llegan a la RP 51: la <b>RP 67</b> (en obra, rojo) y la <b>RP 7 de Centenario a la RP 51</b> (finalizada, verde). Ya no hacen falta flechas. La lámina vigente de la presentación no cambia.</p>
+</section>
+
+<section class="opt" id="ampliado" style="--c:var(--green)">
+  <h2>Opción: <span>plano ampliado</span></h2>
+  <p class="sub">El mismo mapa con menos zoom: llega al norte hasta la RP 51 y el lago Pellegrini. Pines, rótulos y referencias quedan iguales.</p>
+  <figure class="frame"><a href="img/plan-vial/10-obras-ciudad-ampliado-v1.webp"><img src="img/plan-vial/10-obras-ciudad-ampliado-v1.webp" width="1920" height="960" alt="Opción con el plano ampliado: mapa de Neuquén, Plottier y Centenario hasta la RP 51, con la RP 67 en rojo y la RP 7 finalizada en verde llegando a la RP 51, las obras numeradas del 1 al 12 y sus referencias"></a></figure>
+  <div class="notes">
+    <div style="--c:var(--green)"><b>Qué cambia</b>Menos zoom (×0,62). La RP 67 y la RP 7 llegan a la RP 51, que suma su etiqueta.</div>
+    <div style="--c:var(--teal)"><b>Fondo</b>Es el mismo plano de la filmina del Plan Vial: OpenStreetMap, en la misma proyección y el mismo estilo. La franja nueva del norte se completó con OpenStreetMap.</div>
+    <div style="--c:var(--sun)"><b>A tener en cuenta</b>Los pines quedan más juntos en el centro (7, 10 y 3). En la franja nueva no hay manchas de ciudad dibujadas (Vista Alegre).</div>
+  </div>
+</section>
+
+<section class="opt" id="vigente" style="--c:var(--coral)">
+  <h2>Vigente en la presentación: <span>#32</span></h2>
+  <p class="sub">El plano original termina en Centenario; los tramos que siguen al norte se marcan con flecha.</p>
+  <figure class="frame"><a href="img/plan-vial/10-obras-ciudad-v5.webp"><img src="img/plan-vial/10-obras-ciudad-v5.webp" width="1920" height="960" loading="lazy" alt="Lámina vigente: mapa de los nuevos accesos con la RP 7 finalizada marcada con flecha al norte"></a></figure>
+</section>
+
+<p class="src">Fondo: filmina «Plan Vial» (OpenStreetMap generalizado) y, para la franja norte, © colaboradores de OpenStreetMap. Borrador para evaluar; no forma parte de las pantallas del informe.</p>
+</main>
+</body>
+</html>

@@ -13,8 +13,8 @@ html = open(os.path.join(SRC, 'informe-scroll.html'), encoding='utf-8').read()
 
 # ---- todo lo que el HTML usa de img/ y video/ ----
 pat = re.compile(r'(?:img|video)/[A-Za-z0-9_./%\-]+\.(?:jpg|jpeg|png|webp|svg|gif|avif|mp4|webm)', re.I)
-# páginas aparte (scroll/opciones-*.html y scroll/opcion-*.html, p. ej. las opciones de diseño del cuadro 2030): se publican en /<nombre> (cleanUrls) y sus medios también
-extras = sorted(f for f in os.listdir(SRC) if re.fullmatch(r'opcion(?:es)?-[a-z0-9-]+\.html', f))
+# páginas aparte (scroll/opciones-*.html, scroll/opcion-*.html y, desde v200, scroll/impulsa.html → /impulsa; desde v227, scroll/varvarco.html → /varvarco; desde v250, scroll/comunidad.html → /comunidad (mockup de la identidad «Comunidad»), p. ej. las opciones de diseño del cuadro 2030): se publican en /<nombre> (cleanUrls) y sus medios también
+extras = sorted(f for f in os.listdir(SRC) if re.fullmatch(r'(?:opcion(?:es)?-[a-z0-9-]+|impulsa|varvarco|comunidad(?:v[0-9]+|-[0-9a-z]+)?)\.html', f))
 extra_html = {f: open(os.path.join(SRC, f), encoding='utf-8').read() for f in extras}
 refs = sorted(set(pat.findall(html)).union(*[set(pat.findall(h)) for h in extra_html.values()]))
 missing = [r for r in refs if not os.path.isfile(os.path.join(SRC, r))]
@@ -72,6 +72,8 @@ if extras:
 cfg = {
     'cleanUrls': True,
     'trailingSlash': False,
+    # desde 2026-12-22 (a pedido) /comunidad apunta a /comunidadv1 (redirección temporal: el hash #NN se conserva); la página vieja sigue en el deploy como comunidad.html
+    'redirects': [{'source': '/comunidad', 'destination': '/comunidadv1', 'permanent': False}],
     'headers': [
         {'source': '/(.*)', 'headers': [
             {'key': 'X-Content-Type-Options', 'value': 'nosniff'},

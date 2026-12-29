@@ -5,7 +5,7 @@ Cada página = la captura de la pantalla (JPEG a toda página) + una capa de tex
 + marcadores (índice lateral) agrupados por tramo. Sin dependencias: escribe el PDF a mano.
 
 Uso: python3 -I build_pdf.py <carpeta-capturas> <salida.pdf> <informe-scroll.html>
-Variables: IMG_W (ancho del JPEG, 4320 = tal cual la captura al doble), Q (calidad JPEG), TEXT=0 (sin capa de texto),
+Variables: IMG_W (ancho del JPEG, por defecto 2 × CSS_W = tal cual la captura al doble), CSS_W/CSS_H (ventana de proyección, 2160×1080), Q (calidad JPEG), TEXT=0 (sin capa de texto),
            ONLY=1,2,3 (solo esas pantallas, para probar), JPG_DIR (dónde guardar los JPEG)
 """
 import sys, os, re, json, zlib, subprocess, datetime, html as htmllib, unicodedata, secrets
@@ -14,13 +14,13 @@ from urllib.parse import urljoin
 
 SHOTS, OUT_PDF, SRC_HTML = sys.argv[1], sys.argv[2], sys.argv[3]
 PUBLIC_BASE = os.environ.get('PUBLIC_BASE', 'https://rendicionnqn2026.vercel.app/')   # donde viven los videos de los enlaces
-IMG_W = int(os.environ.get('IMG_W', 4320))
+CSS_W, CSS_H = int(os.environ.get('CSS_W', 2160)), int(os.environ.get('CSS_H', 1080))   # la ventana de proyección (impulsa: 2688×1008)
+IMG_W = int(os.environ.get('IMG_W', 2 * CSS_W))
 Q = int(os.environ.get('Q', 82))
 WITH_TEXT = os.environ.get('TEXT', '1') != '0'
 ONLY = [int(x) for x in os.environ['ONLY'].split(',') if x.strip()] if os.environ.get('ONLY') else None
 JPG_DIR = os.environ.get('JPG_DIR') or os.path.join(SHOTS, f'jpg-{IMG_W}-q{Q}')
-CSS_W, CSS_H = 2160, 1080          # la ventana de proyección
-PAGE_W, PAGE_H = 1440.0, 720.0     # página en puntos (2:1, 20 × 10 pulgadas)
+PAGE_W = 1440.0; PAGE_H = PAGE_W * CSS_H / CSS_W   # página en puntos (20 pulgadas de ancho; 2:1 en el informe, 8:3 en impulsa)
 S = PAGE_W / CSS_W                 # puntos por píxel CSS
 os.makedirs(JPG_DIR, exist_ok=True)
 
@@ -35,7 +35,7 @@ def make_jpeg(n):
     jpg = os.path.join(JPG_DIR, f'p{n:02d}.jpg')
     if os.path.exists(jpg) and os.path.getmtime(jpg) >= os.path.getmtime(png):
         return jpg
-    vf = [] if IMG_W == 4320 else ['-vf', f'scale={IMG_W}:{IMG_W // 2}:flags=lanczos']
+    vf = [] if IMG_W == 2 * CSS_W else ['-vf', f'scale={IMG_W}:{round(IMG_W * CSS_H / CSS_W)}:flags=lanczos']
     ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-i', png, *vf, '-f', 'image2pipe', '-vcodec', 'ppm', '-'],
                           stdout=subprocess.PIPE)
     with open(jpg, 'wb') as fo:
@@ -101,7 +101,9 @@ def heuristic_title(words):
 
 
 OVERRIDES = {1: 'Portada'}
-TITLE_ONLY = {45: 'Centro de Artes Escénicas “La Usina”', 46: 'Neuquén Habita'}  # v124: #45 es La Usina y #46 Habita (v117: #46 y #47; el v124 sacó «Transición planificada»); v117 aclaraba (su hash sale del epígrafe del video; en v101 Habita era #46)
+TITLE_ONLY = {46: 'Centro de Artes Escénicas “La Usina”', 47: 'Neuquén Habita'}  # v224: #17 Adultos Mayores pasa a #48  # v220: entra el video de los nuevos accesos (#34, 50 pantallas), pasan a #47 y #48  # v196: entra #17 Personas Mayores (49 pantallas), pasan a #46 y #47  # v191: sale «Video Obras» (#33, 48 pantallas), pasan a #45 y #46  # v189: #14 mujeres sale del recorrido (tecla 7, 49 pantallas), pasan a #46 y #47  # v186: Caviahue vuelve a ocultarse (pasa a Terminales aéreas, 50 pantallas), vuelven a #47 y #48  # v182: Caviahue nueva (#41, 51 pantallas), pasan a #48 y #49  # v181: se oculta #16 empleo (50 pantallas), vuelven a #47 y #48  # v180: vuelve #14 de mujeres (51 pantallas), pasan a #48 y #49  # v177: el barril en dos pasos y «Formarte y no conseguir trabajo» suman 2 (50 pantallas, con #14 de mujeres y Sendas ocultas)  # v176: con «Video Obras» devuelto, vuelven a #45 y #46  # v175: con «Pedir ayuda y quedar sola» oculta vuelven a #44 y #45
+TITLE_ONLY_V172 = {45: 'Centro de Artes Escénicas “La Usina”', 46: 'Neuquén Habita'}  # v172: con Sendas oculta y «Pedir ayuda y quedar sola» nueva (#14) quedan en #45 y #46  # v171: con #36 Sendas oculta, La Usina y Habita pasan a #44 y #45 (si Sendas vuelve: 45 y 46)
+TITLE_ONLY_ANTES = {45: 'Centro de Artes Escénicas “La Usina”', 46: 'Neuquén Habita'}  # v124: #45 es La Usina y #46 Habita (v117: #46 y #47; el v124 sacó «Transición planificada»); v117 aclaraba (su hash sale del epígrafe del video; en v101 Habita era #46)
 
 
 def page_info(n):
@@ -119,7 +121,7 @@ def page_info(n):
             title = 'Título · ' + (ht or sl[7:].replace('-', ' '))
         else:
             title = ht or sl.replace('-', ' ').capitalize()
-    title = TITLE_ONLY.get(n, title)
+    title = TITLE_ONLY.get(n - int(os.environ.get('TITLE_SHIFT', 0)), title)   # /comunidad tiene una parada más (#20): TITLE_SHIFT=1
     return part, title
 
 
@@ -203,7 +205,7 @@ def main():
     for n in nums:
         data = open(jpgs[n], 'rb').read()
         w, h, comps = jpeg_info(data)
-        assert comps == 3 and w * 1 == IMG_W and h * 2 == IMG_W, (n, w, h, comps)
+        assert comps == 3 and w == IMG_W and h == round(IMG_W * CSS_H / CSS_W), (n, w, h, comps)
         im = pdf.add(pdf.stream(f'/Type /XObject /Subtype /Image /Width {w} /Height {h} /ColorSpace /DeviceRGB '
                                 f'/BitsPerComponent 8 /Filter /DCTDecode', data))
         ops = f'q {PAGE_W:.0f} 0 0 {PAGE_H:.0f} 0 0 cm /Im0 Do Q\n'.encode()
@@ -268,7 +270,7 @@ def main():
                  f'/ViewerPreferences << /DisplayDocTitle true >> >>'.encode())
     now = datetime.datetime.now().astimezone()
     off = now.strftime('%z'); off = f"{off[:3]}'{off[3:]}'"
-    info = pdf.add((f'<< /Title {utf16hex("Rendición de cuentas del gobierno de la provincia del Neuquén")} '
+    info = pdf.add((f'<< /Title {utf16hex(os.environ.get("PDF_TITLE") or "Rendición de cuentas del Gobierno de la Provincia del Neuquén")} '
                     f'/Subject {utf16hex(f"Presentación · {len(nums)} pantallas")} '
                     f'/Creator {utf16hex("rendicionnqn2026.vercel.app")} /Producer (build_pdf) '
                     f"/CreationDate (D:{now.strftime('%Y%m%d%H%M%S')}{off}) >>").encode())

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sigamos cambiando Neuquén · Rendición de cuentas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&display=swap" rel="stylesheet">
+<style>
+/* Rolo: verdes + violeta + toque de turquesa. Sin azul. */
+:root{color-scheme:light;--noche:#22094d;--esm:#00f57a;--menta:#d3ffe6;--viol:#5a1fb0;--viol2:#2f0c66;--lila:#e9defb;--turq:#25d0c6;--blanco:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--noche);color:var(--noche);font:400 18px/1.4 "DM Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}img{display:block}a:focus-visible{outline:4px solid var(--turq);outline-offset:3px}
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}h1 b,h2 b{font-weight:800}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* portada y cierre */
+.cv{position:relative;min-height:100svh;overflow:hidden;background:var(--viol);color:#fff;display:grid;align-items:center;scroll-snap-align:start}
+.cv img{position:absolute;right:0;top:0;width:66%;height:100%;object-fit:cover;object-position:46% 40%}
+.cv i{position:absolute;inset:0 auto 0 0}
+.cv .t{width:59%;background:var(--turq);clip-path:polygon(0 0,76% 0,100% 50%,76% 100%,0 100%)}
+.cv .v{width:56%;background:var(--viol);clip-path:polygon(0 0,76% 0,100% 50%,76% 100%,0 100%)}
+.cv div{position:relative;width:48%;padding:0 0 0 6.3vw}
+.cv h1,.cv h2{font-size:clamp(46px,min(7.4vw,14svh),132px);line-height:.98}
+.cv h1 b,.cv h2 b{color:var(--esm)}
+.cv p{margin-top:28px;font-size:clamp(19px,1.75vw,30px);max-width:18em}
+.fin{background:var(--esm);color:var(--viol2)}.fin .v{background:var(--esm)}.fin .t{background:var(--viol)}.cv.fin h2 b{color:var(--viol)}.fin h2{font-size:clamp(42px,min(5.5vw,12svh),100px)}
+.fin img{object-position:52% 40%}
+/* índice */
+#ejes{min-height:100svh;background:#fff;display:flex;flex-direction:column;scroll-snap-align:start}
+#ejes h2{padding:clamp(28px,5svh,56px) 6.3vw;font-size:clamp(34px,4vw,68px)}
+.mz{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mz a{color:#fff;text-decoration:none;padding:clamp(16px,2vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:130px;position:relative}
+.mz b{font-size:clamp(25px,3.1vw,56px);line-height:1.05;letter-spacing:-.025em}.mz span{font-size:clamp(16px,1.25vw,22px)}
+.mz span.d{background:none;color:inherit}.mz strong{display:block;font-size:clamp(28px,3.6vw,64px);font-weight:300;letter-spacing:-.04em;line-height:1}.mz span:last-child{font-weight:700;padding-right:28px}
+.mz a::after{content:"";position:absolute;right:clamp(16px,2vw,34px);bottom:clamp(18px,2.2vw,38px);width:11px;height:11px;border:solid currentColor;border-width:3px 3px 0 0;transform:rotate(45deg);transition:right .2s}
+.mz a:hover::after{right:clamp(8px,1.3vw,22px)}
+.mz .v{background:var(--viol)}.mz .g{background:var(--esm);color:var(--noche)}.mz .l{background:var(--lila);color:var(--viol2)}.mz a.d{background:var(--viol2)}.mz .w{background:var(--menta);color:var(--noche)}.mz .t{background:var(--turq);color:var(--noche)}
+.k span{font-weight:400;padding-left:14px;border-left:2px solid currentColor}
+/* placas */
+.s{--bg:#fff;--ink:var(--noche);--ac:var(--viol);--ly:var(--esm);--ru:color-mix(in srgb,var(--ink) 24%,transparent);position:relative;min-height:100svh;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);overflow:hidden;scroll-snap-align:start}
+.violeta{--bg:var(--viol);--ink:#fff;--ac:var(--esm);--ly:var(--turq)}
+.verde,.esmeralda{--bg:var(--esm);--ink:var(--viol2);--ac:var(--viol);--ly:var(--viol)}
+.lila{--bg:var(--lila);--ink:var(--viol2);--ac:var(--viol);--ly:var(--esm)}
+.oscuro{--bg:var(--noche);--ink:#fff;--ac:var(--esm)}
+.tx{padding:clamp(32px,6svh,72px) 3vw clamp(32px,6svh,72px) 6.3vw;align-self:center;position:relative;z-index:1}
+.k{display:flex;align-items:center;gap:14px;font-weight:700;font-size:clamp(19px,1.6vw,28px);color:var(--ac)}
+.ch{width:46px;height:14px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.s h2{font-size:clamp(34px,min(3.9vw,7.6svh),72px);margin-top:16px}
+.hero{margin-top:clamp(18px,4svh,44px)}
+.hero strong{display:block;font-weight:800;font-size:clamp(60px,min(8.6vw,17svh),168px);line-height:.95;letter-spacing:-.055em;color:var(--ac);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero span{display:block;margin-top:14px;font-size:clamp(18px,1.55vw,28px);line-height:1.25;max-width:25em}
+.ln{list-style:none;margin-top:clamp(18px,3.6svh,40px);max-width:38vw}
+.ln li{display:grid;grid-template-columns:minmax(0,9.2em) minmax(0,1fr);gap:20px;align-items:baseline;border-top:1.5px solid var(--ru);padding:clamp(8px,1.4svh,15px) 0}
+.ln b{font-size:clamp(22px,1.9vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.ln li{font-size:clamp(17px,1.35vw,24px);line-height:1.25}
+.ln li{grid-template-columns:minmax(0,14.5vw) minmax(0,1fr)}
+.fg{position:relative}
+.fg img,.fg i{position:absolute;top:0;height:100%;width:calc(100% + 5vw);right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,18% 50%)}
+.fg img{object-fit:cover}.fg i{background:var(--ly);right:2.4vw}
+.fg small{position:absolute;right:18px;top:14px;font-size:14px;color:#fff;background:rgb(34 9 77/.78);padding:4px 10px;border-radius:4px}
+.flip{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}.flip .fg{order:-1}.flip .tx{padding:clamp(32px,6svh,72px) 6.3vw clamp(32px,6svh,72px) 4vw}
+.flip .fg img,.flip .fg i{right:auto;left:0;width:100%;clip-path:polygon(0 0,84% 0,100% 50%,84% 100%,0 100%)}.flip .fg i{left:2.4vw}
+.flip .fg small{right:auto;left:18px;top:auto;bottom:14px}
+/* 700 aulas */
+.cuad{align-self:center;padding:0 6.3vw 0 1vw}.cuad canvas{display:block;width:100%;aspect-ratio:41/29}.cuad p{margin-top:18px;font-size:clamp(18px,1.5vw,27px);text-align:center;min-height:1.4em}
+/* encuentro: cuatro videos al mismo nivel */
+.enc{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:100svh;min-height:600px}
+.enc .tx{padding:clamp(24px,4.4svh,52px) 6.3vw clamp(16px,2.6svh,30px)}.enc h2{margin-top:10px;text-wrap:wrap}
+.vs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:0;--p:2.4vw;padding-right:0}
+.vs figure{margin:0 calc(var(--p)*-1 + 6px) 0 0;position:relative;overflow:hidden;background:var(--viol2);clip-path:polygon(0 0,calc(100% - var(--p)) 0,100% 50%,calc(100% - var(--p)) 100%,0 100%,var(--p) 50%)}
+.vs figure:first-child{clip-path:polygon(0 0,calc(100% - var(--p)) 0,100% 50%,calc(100% - var(--p)) 100%,0 100%)}
+.vs figure:last-child{margin-right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,var(--p) 50%)}
+.vs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vs figure::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(0deg,rgb(34 9 77/.97),rgb(34 9 77/.86) 60%,rgb(34 9 77/0))}
+.vs figcaption{position:absolute;z-index:1;left:calc(var(--p) + 1vw);right:calc(var(--p) + .6vw);bottom:clamp(20px,3.6svh,40px);color:#fff}
+.vs figure:first-child figcaption{left:6.3vw}
+.vs strong{display:block;font-weight:800;font-size:clamp(72px,min(8.4vw,16svh),170px);line-height:.88;letter-spacing:-.055em;color:var(--esm)}
+.vs span{display:block;margin-top:12px;font-size:clamp(18px,1.6vw,30px);font-weight:700;line-height:1.12;min-height:2.24em}
+.vs p{margin-top:12px;padding-top:12px;border-top:1.5px solid rgb(255 255 255/.35);font-size:clamp(15px,1.12vw,21px);line-height:1.34;min-height:7.9em}.vs p b{display:block;color:var(--esm);margin-bottom:4px;font-size:1.1em}
+.enc .nt{padding:10px 6.3vw 12px;font-size:14px}
+/* rutas */
+.full{grid-template-columns:minmax(0,1fr);align-content:space-between}.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.full::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(34 9 77/.95),rgb(34 9 77/.72) 44%,rgb(34 9 77/0))}
+.full .tx{padding-bottom:12px}
+.bars{position:relative;z-index:1;background:var(--noche);padding:clamp(22px,4svh,40px) 6.3vw;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw}
+.bar h3{font-size:clamp(20px,1.6vw,28px);display:flex;justify-content:space-between}.bar h3 span{font-weight:400}
+.tr{display:flex;gap:4px;height:26px;margin:12px 0 10px}.tr .a{background:var(--esm)}.tr .b{background:var(--turq)}.tr .c{background:#b58cf0}
+.bar p{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:clamp(16px,1.15vw,20px)}.bar p .a b{color:var(--esm)}.bar p .b b{color:var(--turq)}.bar p .c b{color:#c9a8fa}
+/* barril */
+.barril{display:flex;flex-direction:column;margin:7svh 6.3vw 7svh 2vw;border-radius:26px;overflow:hidden;color:#fff}
+.barril div{display:flex;align-items:center;gap:18px;padding:0 28px;min-height:52px}.barril b{font-size:clamp(24px,2.3vw,42px);letter-spacing:-.03em;width:2.6em;flex:none}.barril span{font-size:clamp(16px,1.2vw,21px);line-height:1.2}
+.b1{background:var(--viol2)}.b2{background:var(--viol)}.b3{background:#8a55dc}.b4{background:var(--turq);color:var(--noche)}.b5{background:var(--esm);color:var(--noche)}.b5 span{font-weight:700}
+/* deuda */
+.deu{align-self:stretch;background:var(--menta);padding:7svh 5vw 7svh 3.4vw;display:flex;flex-direction:column;gap:24px}
+.deu h3{font-size:clamp(20px,1.6vw,28px);line-height:1.2}.cols{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1vw;min-height:280px}
+.cols div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}.cols i{background:var(--viol);display:block;flex:0 1 auto}.cols .py i{background:#b98ff2}.cols b{font-size:clamp(17px,1.5vw,26px);letter-spacing:-.03em}.cols span{font-size:clamp(14px,1vw,17px);padding-top:8px;flex:none}
+.deu p{font-size:16px}
+.up{position:fixed;right:12px;bottom:12px;box-shadow:0 0 0 1.5px var(--viol);z-index:5;background:#fff;color:var(--viol);font-weight:700;font-size:16px;text-decoration:none;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s}
+.up.on{opacity:1;pointer-events:auto}
+@media(max-width:820px){
+html{scroll-snap-type:none}.k{flex-wrap:wrap;gap:6px 12px}.k span{padding-left:12px}.mz strong{font-size:27px}.mz span{font-size:15px}.mz a{padding:18px 16px}.mz b{font-size:21px}
+.cv{align-items:end;min-height:100svh}.cv img{width:100%;height:62%}.cv i{inset:auto 0 0 0}
+.cv .t,.cv .v{width:100%;clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%)}.cv .t{height:56%}.cv .v{height:53%}
+.cv div{width:100%;padding:0 24px 40px}.cv p{margin-top:16px}
+.mz{grid-template-columns:repeat(2,minmax(0,1fr))}#ejes h2{padding:36px 24px}
+.s,.flip{grid-template-columns:minmax(0,1fr);min-height:0}.fg,.flip .fg{order:-1;height:62vw;max-height:460px}
+.fg img,.fg i,.flip .fg img,.flip .fg i{width:100%;left:0;right:0;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}.fg i,.flip .fg i{top:14px;left:0;right:0}
+.tx,.flip .tx{padding:40px 24px 48px}.fg small,.flip .fg small{bottom:auto;top:12px}.ln{max-width:none}
+.ln li{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 0}
+.hero strong{font-size:clamp(50px,17vw,110px)}
+.cuad{padding:0 24px 48px}.full{min-height:100svh}.bars{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 24px 36px}
+.enc{height:auto;grid-template-rows:auto}.enc .tx{padding:36px 24px 22px}.vs{grid-template-columns:minmax(0,1fr);gap:6px}.vs figure,.vs figure:first-child,.vs figure:last-child{margin:0;clip-path:none;height:112vw}.vs figcaption,.vs figure:first-child figcaption{left:24px;right:24px;bottom:22px}.vs strong{font-size:24vw}.vs span{font-size:22px;min-height:0;margin-top:8px}.vs p{min-height:0;font-size:16px}
+.barril{margin:0 24px 48px;min-height:460px}.barril div{padding:0 18px}.deu{padding:36px 24px}.cols{height:300px;flex:none}.cols b{font-size:15px}.cols span{font-size:13px}
+}
+.num{position:fixed;left:12px;bottom:12px;z-index:5;background:#fff;color:var(--viol);box-shadow:0 0 0 1.5px var(--viol);font-weight:700;font-size:14px;letter-spacing:.04em;padding:9px 16px;border-radius:99px;pointer-events:none;font-variant-numeric:tabular-nums}
+</style></head><body>
+<main>
+<header id="inicio" class="cv">
+  <img src="img/comunidadv2/portada-v1.webp" alt="Rolando Figueroa toma las manos de una vecina">
+  <i class="t"></i><i class="v"></i>
+  <div><h1>Sigamos<br>cambiando<br><b>Neuquén</b></h1><p>Lo que hicimos en toda la provincia.</p></div>
+</header>
+<nav id="ejes" aria-label="Índice"><h2>Un mismo rumbo <b>para todo Neuquén</b></h2><div class="mz"><a class="l" href="#educacion"><b>Educación</b><span class="d"><strong>22.019</strong>becas por año</span><span>Becas · Escuelas</span></a><a class="v" href="#salud"><b>Salud</b><span class="d"><strong>42.000 m²</strong>de nuevo hospital</span><span>Alta complejidad en Neuquén</span></a><a class="g" href="#seguridad"><b>Seguridad</b><span class="d"><strong>240</strong>móviles blindados</span><span>Móviles · Equipamiento · Plazas carcelarias</span></a><a class="d" href="#rutas"><b>Infraestructura</b><span class="d"><strong>+1.200 km</strong>de rutas nuevas</span><span>Rutas · Vivienda · Gas, luz y agua · Deporte</span></a><a class="g" href="#trabajo"><b>Trabajo</b><span class="d"><strong>+14.722</strong>puestos de trabajo</span><span>Empleo · Menos pobreza</span></a><a class="t" href="#cuentas-claras"><b>Cuentas claras</b><span class="d"><strong>2º</strong>en el ranking fiscal</span><span>Deuda · Ficha limpia · Energía</span></a></div></nav>
+
+<section id="educacion" class="s lila flip">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Educación <span>Becas</span></p>
+    <h2>Estudiar cambia<br><b>el destino de una familia</b></h2>
+    <p class="hero"><strong data-n>22.019</strong><span>becas por año</span></p>
+    <ul class="ln"><li><b>8 de 10</b><span>becados universitarios son la primera generación de su familia</span></li><li><b>75%</b><span>de los becados son mujeres</span></li></ul>
+  </div>
+  <div class="fg"><i></i><img src="img/comunidadv2/educacion-v1.webp" alt="Figueroa recorre una escuela con estudiantes" style="object-position:48% 50%" loading="lazy"></div>
+</section>
+<section id="escuelas" class="s esmeralda gr">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Educación <span>Escuelas</span></p>
+    <h2>700 aulas tráiler,<br><b>ninguna en 2028</b></h2>
+    <p class="hero"><strong data-n>100.000 m²</strong><span>de escuelas nuevas: 20 estadios Ruca Che</span></p>
+    <ul class="ln"><li><b>65.000 m²</b><span>de escuelas técnicas</span></li><li><b>$ 16.000 M</b><span>en el Plan Pehuén: robótica, computadoras y pizarrones</span></li></ul>
+  </div>
+  <div class="cuad"><canvas id="aulas" role="img" aria-label="700 cuadrados, uno por cada aula tráiler, que se reordenan hasta formar una escuela"></canvas><p id="aulas-t"><b>Ninguna en 2028:</b> escuelas de verdad</p></div>
+</section>
+<section id="salud" class="s violeta">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Salud</p>
+    <h2>Alta complejidad<br><b>sin salir de Neuquén</b></h2>
+    <p class="hero"><strong data-n>42.000 m²</strong><span>del nuevo Hospital Norpatagónico</span></p>
+    <ul class="ln"><li><b>+46.000 m²</b><span>de obras de salud en ejecución</span></li><li><b>14.215 m²</b><span>ya inaugurados</span></li><li><b>100%</b><span>con recursos propios</span></li></ul>
+  </div>
+  <div class="fg"><i></i><img src="img/comunidadv2/salud-v1.webp" alt="Render del nuevo hospital" style="object-position:34% 50%" loading="lazy"><small>Imagen ilustrativa del proyecto</small></div>
+</section>
+<section id="seguridad" class="s verde">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Seguridad</p>
+    <h2>Un Neuquén más seguro<br><b>para vivir tranquilos</b></h2>
+    <p class="hero"><strong data-n>240</strong><span>móviles policiales blindados</span></p>
+    <ul class="ln"><li><b>500</b><span>móviles más, en proceso de compra</span></li><li><b>+600</b><span>plazas carcelarias en 45 obras</span></li><li><b>$ 11.410 M</b><span>en armas menos letales: Taser y Byrna</span></li></ul>
+  </div>
+  <div class="fg"><i></i><img src="img/comunidadv2/seguridad-v1.webp" alt="Figueroa saluda a un policía junto a las motos nuevas" style="object-position:55% 50%" loading="lazy"></div>
+</section>
+<section id="rutas" class="s oscuro full">
+  <img class="bg" style="object-position:50% 72%" src="img/comunidadv2/rutas-v2.webp" alt="Vista aérea de una rotonda y rutas nuevas" loading="lazy">
+  <div class="tx"><p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Infraestructura <span>Rutas</span></p><h2>Duplicamos la red<br><b>de rutas pavimentadas</b></h2>
+  <p class="hero"><strong data-n>+1.200 km</strong><span>de rutas nuevas, sobre los 1.050 km que existían</span></p></div>
+  <div class="bars"><div class="bar"><h3>Pavimentación <span>1.050 km</span></h3><div class="tr"><i class="a" style="flex:90"></i><i class="b" style="flex:426"></i><i class="c" style="flex:534"></i></div><p><span class="a"><b>90</b> terminados</span><span class="b"><b>426</b> en obra</span><span class="c"><b>534</b> a licitar o ejecutar</span></p></div><div class="bar"><h3>Repavimentación <span>650 km</span></h3><div class="tr"><i class="a" style="flex:141"></i><i class="b" style="flex:250"></i><i class="c" style="flex:259"></i></div><p><span class="a"><b>141</b> terminados</span><span class="b"><b>250</b> en obra</span><span class="c"><b>259</b> a licitar o ejecutar</span></p></div></div>
+</section>
+<section id="vivienda" class="s blanco flip">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Infraestructura <span>Vivienda</span></p>
+    <h2>La casa propia<br><b>vuelve a ser posible</b></h2>
+    <p class="hero"><strong data-n>32.449</strong><span>soluciones habitacionales</span></p>
+    <ul class="ln"><li><b>U$S 450 M</b><span>invertidos en vivienda</span></li><li><b>7.387</b><span>soluciones en ejecución</span></li><li><b>+2%</b><span>sobre la inflación: créditos no bancarios para construir o ampliar</span></li></ul>
+  </div>
+  <div class="fg"><i></i><img src="img/comunidadv2/vivienda-v2.webp" alt="Dos mujeres se abrazan mientras caminan con el cartel «Acá nace un hogar»" style="object-position:24% 50%" loading="lazy"></div>
+</section>
+<section id="servicios" class="s esmeralda flip">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Infraestructura <span>Gas, luz y agua</span></p>
+    <h2>Más hogares<br><b>con gas, luz y agua</b></h2>
+    <p class="hero"><strong data-n>−30%</strong><span>en la tarifa de la luz</span></p>
+    <ul class="ln"><li><b>+24.500</b><span>hogares con refuerzo de gas en la cordillera y Zapala</span></li><li><b>+15.000</b><span>conexiones de gas en Rincón de los Sauces</span></li><li><b>245 km</b><span>de líneas de alta tensión</span></li></ul>
+  </div>
+  <div class="fg"><i></i><img src="img/comunidadv2/servicios-v1.webp" alt="Una vecina cocina en su casa" style="object-position:32% 50%" loading="lazy"></div>
+</section>
+<section id="encuentro" class="s violeta enc">
+  <div class="tx"><p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Infraestructura <span>Deporte y encuentro</span></p><h2>Un lugar para encontrarnos <b>en cada región</b></h2></div>
+  <div class="vs"><figure><video src="video/comunidadv2/natatorios-v1.mp4" poster="img/comunidadv2/cartel-natatorios-v1.webp" muted loop playsinline preload="none"></video><figcaption><strong>7</strong><span>natatorios</span><p><b>Uno olímpico, en la capital</b>Neuquén · Rincón de los Sauces · Andacollo · Zapala · Plaza Huincul · Piedra del Águila · San Martín de los Andes</p></figcaption></figure><figure><video src="video/comunidadv2/paseos-v1.mp4" poster="img/comunidadv2/cartel-paseos-v1.webp" muted loop playsinline preload="none"></video><figcaption><strong>10</strong><span>paseos costeros</span><p><b>Ríos y lagos para disfrutar</b>Neuquén · Centenario · Plottier · Senillosa · El Chocón · Villa Traful · Las Coloradas · Aluminé · Andacollo · Moquehue</p></figcaption></figure><figure><video src="video/comunidadv2/mayores-v1.mp4" poster="img/comunidadv2/cartel-mayores-v1.webp" muted loop playsinline preload="none"></video><figcaption><strong>10</strong><span>centros para adultos mayores</span><p><b>Uno por región</b>Con 32 viviendas en cada complejo, de Chos Malal a San Martín de los Andes</p></figcaption></figure><figure><video src="video/comunidadv2/deportivos-v1.mp4" poster="img/comunidadv2/cartel-deportivos-v1.webp" muted loop playsinline preload="none"></video><figcaption><strong>25</strong><span>centros deportivos comunitarios</span><p><b>En todas las regiones</b>Entre otros: Plottier · El Chocón · Chañar · Andacollo · Buta Ranquil · Junín de los Andes · Villa La Angostura</p></figcaption></figure></div>
+  <p class="nt">Incluye imágenes ilustrativas de los proyectos</p>
+</section>
+<section id="trabajo" class="s verde">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Trabajo <span>Empleo</span></p>
+    <h2>El empleo,<br><b>la mejor política social</b></h2>
+    <p class="hero"><strong data-n>+14.722</strong><span>puestos de trabajo</span></p>
+    <ul class="ln"><li><b>2,3%</b><span>de desocupación, desde 6,4%</span></li><li><b>+10,3%</b><span>de empleo privado desde 2023</span></li></ul>
+  </div>
+  <div class="fg"><i></i><img src="img/comunidadv2/trabajo-v1.webp" alt="Trabajadores en una obra de veredas" style="object-position:46% 50%" loading="lazy"></div>
+</section>
+<section id="menos-pobreza" class="s violeta">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Trabajo <span>Menos pobreza</span></p>
+    <h2>La pobreza en los hogares,<br><b>a la mitad</b></h2>
+    <p class="hero"><strong data-n>−50%</strong><span>de hogares pobres</span></p>
+    <ul class="ln"><li><b>−71%</b><span>de hogares indigentes</span></li><li><b>30.000 → 5.400</b><span>programas sociales: auditados y con pase al empleo formal</span></li></ul>
+  </div>
+  <div class="fg"><i></i><img src="img/comunidadv2/social-v1.webp" alt="Manos de una vecina" style="object-position:52% 50%" loading="lazy"></div>
+</section>
+<section id="cuentas-claras" class="s blanco gr">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Cuentas claras <span>Deuda</span></p>
+    <h2>Ordenamos la casa<br><b>para que alcance</b></h2>
+    <p class="hero"><strong data-n>2º</strong><span>en el ranking fiscal, antes 20º</span></p>
+    <ul class="ln"><li><b>52%</b><span>de la deuda heredada, ya amortizada</span></li><li><b>U$S 350 M</b><span>en contratos renegociados</span></li><li><b>17</b><span>empresas por licitación, antes eran 2 o 3</span></li></ul>
+  </div>
+  <div class="deu"><h3>Deuda pública heredada, en millones de dólares</h3><div class="cols"><div class=""><b>1.263</b><i style="height:100.0%"></i><span>dic-23</span></div><div class=""><b>806</b><i style="height:63.8%"></i><span>2025</span></div><div class=""><b>606</b><i style="height:48.0%"></i><span>2026</span></div><div class="py"><b>423</b><i style="height:33.5%"></i><span>2027</span></div><div class="py"><b>251</b><i style="height:19.9%"></i><span>2028</span></div><div class="py"><b>131</b><i style="height:10.4%"></i><span>2029</span></div><div class="py"><b>81</b><i style="height:6.4%"></i><span>2030</span></div></div><p>De 2027 a 2030, proyección. Con los compromisos nuevos, la deuda vigente al 2030 está proyectada en U$S 1.288 M.</p></div>
+</section>
+<section id="ficha-limpia" class="s verde">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Cuentas claras <span>Ficha limpia</span></p>
+    <h2>Para gobernar,<br><b>ficha limpia</b></h2>
+    <p class="hero"><strong data-n>Ya es ley</strong><span>quien tiene condena en segunda instancia por delitos dolosos no puede ocupar cargos provinciales</span></p>
+    <ul class="ln"><li><b>−87%</b><span>de planta política</span></li><li><b>Fin</b><span>de las jubilaciones de privilegio</span></li><li><b>Cero coima</b><span>reglas claras para todos</span></li></ul>
+  </div>
+  <div class="fg"><i></i><img src="img/comunidadv2/ficha-v1.webp" alt="Rolando Figueroa hablando en un atril" style="object-position:62% 40%" loading="lazy"></div>
+</section>
+<section id="energia" class="s lila gr">
+  <div class="tx">
+    <p class="k"><svg class="ch" viewBox="0 0 46 14" aria-hidden="true"><path d="M3 2l5 5-5 5"/><path d="M18 2l5 5-5 5"/><path d="M33 2l5 5-5 5"/></svg>Cuentas claras <span>Energía</span></p>
+    <h2>Lo que es de Neuquén<br><b>vuelve a su gente</b></h2>
+    <p class="hero"><strong data-n>13%</strong><span>de cada barril exportado se hace becas, rutas, escuelas y hospitales</span></p>
+    <ul class="ln"><li><b>73%</b><span>del petróleo del país sale de Neuquén</span></li><li><b>U$S 4.304 M</b><span>exportados en el primer semestre de 2026</span></li></ul>
+  </div>
+  <div class="barril" role="img" aria-label="Reparto de cada barril exportado"><div class="b1" style="flex:31"><b>31%</b><span>Costo de producción</span></div><div class="b2" style="flex:29"><b>29%</b><span>Inversores</span></div><div class="b3" style="flex:17"><b>17%</b><span>Tesoro Nacional</span></div><div class="b4" style="flex:10"><b>10%</b><span>Coparticipable al resto de las provincias</span></div><div class="b5" style="flex:13"><b>13%</b><span>Provincia del Neuquén</span></div></div>
+</section>
+<section id="desafio" class="cv fin">
+  <img src="img/comunidadv2/cierre-v2.webp" alt="Rolando Figueroa saluda entre la gente" loading="lazy">
+  <i class="t"></i><i class="v"></i>
+  <div><h2>Es un desafío<br><b>generacional</b></h2><p>Lo construimos entre todos, para nuestros hijos y nietos.</p></div>
+</section>
+</main>
+<a class="up" href="#ejes">Índice</a>
+<script>
+{
+const pl=[...document.querySelectorAll('main > *')],up=document.querySelector('.up'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const act=()=>{let k=0;pl.forEach((p,i)=>{if(p.getBoundingClientRect().top<innerHeight/2)k=i});return k};
+const ver=()=>up.classList.toggle('on',act()>1);addEventListener('scroll',ver,{passive:true});ver();
+// número de placa: «07 / 16» y la dirección #07 (se puede entrar por número)
+const nm=document.createElement('div');nm.className='num';nm.setAttribute('aria-hidden','true');document.body.appendChild(nm);
+const hn=parseInt(location.hash.slice(1),10);   // se lee antes de que el contador reescriba la dirección
+const dd=i=>String(i+1).padStart(2,'0');let ult=-1;
+const marca=()=>{const k=act();if(k===ult||(hn>1&&ult<0&&k<hn-1&&!window.saltó))return;ult=k;nm.textContent=dd(k)+' / '+dd(pl.length-1);history.replaceState(null,'',k?'#'+dd(k):location.pathname)};
+addEventListener('scroll',marca,{passive:true});marca();
+if(hn>1&&pl[hn-1])addEventListener('load',()=>{window.saltó=1;pl[hn-1].scrollIntoView();marca();setTimeout(()=>pl[hn-1].scrollIntoView(),500)},{once:true});
+// flechas y barra espaciadora: placa por placa
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const a=['ArrowRight','ArrowDown','PageDown'].includes(e.key),b=['ArrowLeft','ArrowUp','PageUp'].includes(e.key);
+ if(!a&&!b||innerWidth<821)return;const n=pl[act()+(a?1:-1)];if(n){e.preventDefault();n.scrollIntoView()}});
+// el dato grande cuenta una sola vez
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);const el=x.target,t=el.textContent,m=t.match(/\d[\d.]*/);if(!m)return;const N=+m[0].replace(/\./g,''),t0=performance.now();
+ const f=n=>{const p=Math.min(1,(n-t0)/900),v=Math.round(N*(1-(1-p)**3));el.textContent=p<1?t.replace(m[0],String(v).replace(/\B(?=(\d{3})+$)/g,'.')):t;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+ document.querySelectorAll('[data-n]').forEach(e=>io.observe(e))}
+// videos: andan solo cuando se ven
+const vio=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?x.target.play().catch(()=>{}):x.target.pause()),{threshold:.2});
+document.querySelectorAll('video').forEach(v=>{if(calm)v.removeAttribute('loop');else vio.observe(v)});
+// 700 aulas tráiler que se reordenan y forman una escuela
+const cv=document.getElementById('aulas'),tx=document.getElementById('aulas-t'),g=cv.getContext('2d'),C=41,R=29;
+const esc=[];for(let y=0;y<R;y++)for(let x=-20;x<=20;x++){const a=Math.abs(x);let c=0;
+ if(x===0&&y<5)c=1;else if(x>0&&x<7&&y<4)c=2;                                    // mástil y bandera
+ else if(a<=8&&y>=5&&y<10&&a<=(y-4)*1.7)c=1;                                     // techo
+ else if(a<=7&&y>=10&&y<R)c=a<=3&&y>=21?0:a>=4&&a<=5&&y>=13&&y<=16?3:a<=1&&y>=13&&y<=15?3:1; // cuerpo, puerta, ventanas
+ else if(a>8&&y===14)c=1;else if(a>7&&y>=15&&y<R)c=[10,11,14,15,18].includes(a)&&(y>=17&&y<=19||y>=23&&y<=25)?3:1; // alas
+ if(c)esc.push([x+20,y,c])}
+const P=[];for(let i=0;i<700;i++){const c=i%35,f=i/35|0,k=esc[Math.round(i*(esc.length-1)/699)];P.push({ax:c*1.17,ay:f*1.17+2.8,bx:k[0],by:k[1],c:k[2],d:c/35*.45+Math.random()*.2,g:Math.random()*2-1})}
+const col=['','#2f0c66','#5a1fb0','#ffffff'],TT={a:'<b>700 aulas tráiler</b> al asumir',b:'<b>Ninguna en 2028:</b> escuelas de verdad'};
+let u=1,fase='',on=false,t0=0,raf=0;
+const ease=p=>p<.5?4*p*p*p:1-(-2*p+2)**3/2;
+const dib=m=>{const w=cv.width/C,s=w*.84;g.clearRect(0,0,cv.width,cv.height);for(const p of P){const q=ease(Math.min(1,Math.max(0,(m-p.d)/.35))),h=Math.sin(q*Math.PI);
+ const x=(p.ax+(p.bx-p.ax)*q+h*p.g*2.2)*w,y=(p.ay+(p.by-p.ay)*q-h*(1.5+p.g))*w;g.fillStyle=q>.6?col[p.c]:col[1];g.save();g.translate(x+w/2,y+w/2);g.rotate(h*p.g*1.6);g.fillRect(-s/2,-s/2,s,s);g.restore()}};
+const rot=f=>{if(f!==fase){fase=f;tx.innerHTML=TT[f]}};
+// ciclo: 1,6 s tráileres · 2,4 s se arma · 5 s escuela · 1,6 s vuelve
+const paso=n=>{if(!on)return;const t=((n-t0)/1000)%10.6;u=t<1.6?0:t<4?(t-1.6)/2.4:t<9?1:1-(t-9)/1.6;rot(u<.5?'a':'b');dib(u);raf=requestAnimationFrame(paso)};
+const med=()=>{const r=Math.min(2,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);dib(u)};
+const cro=new ResizeObserver(med);cro.observe(cv);
+if(!calm)new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===on)return;on=v;cancelAnimationFrame(raf);if(v){t0=performance.now();raf=requestAnimationFrame(paso)}},{threshold:.35}).observe(cv);
+}
+</script>
+</body></html>

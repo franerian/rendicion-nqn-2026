@@ -1,0 +1,101 @@
+
+/* ================= /impulsa · Neuquén Impulsa (v200) =================
+   Se apoya en el CSS del informe (copiado entero por armar.py); acá solo lo propio de esta presentación. */
+
+/* --- portada: el subtítulo en turquesa y al peso del PDF; los cuatro íconos cuelgan de hilos finos arriba a la derecha --- */
+.imp-hero h1 .a{font-size:clamp(52px,9.4vw,170px)}
+.imp-hero h1 .c{max-width:none;margin-top:clamp(16px,2vw,34px);font-weight:600;font-size:clamp(24px,3.9vw,70px);line-height:1;letter-spacing:-.03em;color:var(--teal)}
+/* v201: capa azul del deck original (rgba(0,26,37); portada 0,82 pareja), un poco más leve a la derecha para que se vean los íconos */
+.imp-hero::after{background:linear-gradient(90deg,rgba(0,26,37,.88) 0,rgba(0,26,37,.78) 50%,rgba(0,26,37,.66) 100%)}
+.imp-icons{position:absolute;z-index:3;top:0;right:max(3.2vw,24px);height:min(64svh,760px);width:auto;aspect-ratio:510/660;pointer-events:none;overflow:visible}
+.imp-icons .sq rect{filter:drop-shadow(0 10px 30px rgba(3,24,32,.4))}
+/* los hilos bajan y los cuadrados caen colgando, uno tras otro (al cargar) */
+@keyframes impDrop{from{opacity:0;translate:0 -60px}to{opacity:1;translate:none}}
+@keyframes impLn{from{scale:1 0}to{scale:1 1}}
+.imp-icons .lns{transform-box:view-box;transform-origin:0 0;animation:impLn 1.3s cubic-bezier(.2,.7,.2,1) .2s both}
+.imp-icons .sq{animation:impDrop 1.3s cubic-bezier(.2,.7,.2,1) .35s both}
+.imp-icons .s2{animation-delay:.5s}.imp-icons .s3{animation-delay:.65s}.imp-icons .s4{animation-delay:.8s}
+@media (prefers-reduced-motion:reduce){.imp-icons .lns,.imp-icons .sq{animation:none}}
+/* v201: el título entra renglón por renglón y los logos detrás, al mismo tiempo que caen los íconos */
+@keyframes impRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.imp-hero h1>span{animation:impRise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.imp-hero h1>span:nth-child(2){animation-delay:.3s}.imp-hero h1>span:nth-child(3){animation-delay:.55s}
+.imp-logos img{animation:impRise .9s cubic-bezier(.2,.7,.2,1) .85s both}
+.imp-logos img+img{animation-delay:1s}
+@media (prefers-reduced-motion:reduce){.imp-hero h1>span,.imp-logos img{animation:none}}
+/* v202: zócalo de logos como el deck original (banda #00222F abajo, 200 de 1080): Neuquén Impulsa a la izquierda y nqn + Gobierno a la derecha; solo logos del deck, ninguno de la rendición */
+.imp-logos{position:absolute;left:0;right:0;bottom:0;z-index:4;height:clamp(84px,18.5svh,200px);margin:0;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#00222F}
+.imp-logos img{width:auto;max-width:46%;height:56%;object-fit:contain}
+.imp-logos img+img{height:46%}
+
+/* --- las 5 herramientas: el nombre a la izquierda (número turquesa, título y bajada) y los bloques transparentes con borde de color a la derecha, como «Deuda con la educación» --- */
+.imp-ax .axis-name{max-width:min(40vw,760px)}
+/* fotos originales a color (algunas muy claras: cielo de Leasing, planta de Financiamiento): los degradés del informe más un velo parejo, para que los bloques transparentes se lean */
+.axis.right.mid.imp-ax:not(.mono) .stage::after{background:linear-gradient(90deg,rgba(0,26,37,.92) 0,rgba(0,26,37,.8) 48%,rgba(0,26,37,.62) 100%)} /* v201: capa azul del deck original (0,96 → 0,86 → 0,5), algo más pareja porque acá los bloques van a la derecha; con la especificidad de .axis.right.mid:not(.mono), que si no gana */
+.imp-name .names b{font-size:clamp(34px,5.4vw,104px)}
+.imp-name .names b i{display:block;margin-bottom:.12em;font-style:normal;font-weight:800;font-size:.62em;letter-spacing:-.02em;color:var(--teal)}
+.imp-name .names b small{display:block;margin-top:.32em;max-width:14em;font-weight:500;font-size:max(17px,.36em);line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.imp-card{--u:min(.068vw,.104vh);--b:clamp(1.5px,.16vw,2.5px);--dim:rgba(253,243,224,.92);width:min(100%,52vw,calc(var(--u)*1240));margin-left:auto;display:grid;gap:max(10px,calc(var(--u)*18));color:#fff;text-shadow:0 1px 2px rgba(3,24,32,.55),0 1px 18px rgba(3,24,32,.6)}
+.imp-card .imp-main{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:max(12px,calc(var(--u)*28));background:rgba(5,174,181,.16);padding:max(14px,calc(var(--u)*26))}
+.imp-card .imp-main .num{font-size:max(44px,min(calc(var(--u)*150),10.8cqw));line-height:.85}
+.imp-card .nw{white-space:nowrap} /* v204: «(se monetiza en pesos)» siempre en un renglón */
+.imp-card .imp-main .lbl{margin:0 0 .12em;font-weight:600;font-size:max(17px,calc(var(--u)*34));line-height:1.1;color:#fff;text-wrap:balance}
+.imp-card .imp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(10px,calc(var(--u)*18))}
+.imp-card .imp-w{grid-column:1/-1}
+.imp-card .imp-g .bt{container-type:inline-size;justify-content:flex-end}
+.imp-card :is(.num,.yr){margin:0;font-weight:700;font-size:max(34px,min(calc(var(--u)*80),19cqw));line-height:.88;letter-spacing:-.045em;white-space:nowrap}
+.imp-card .imp-w .num{font-size:max(34px,min(calc(var(--u)*80),12cqw))}
+.imp-card .bt.c :is(.num,.yr){color:#fff}
+.imp-card .lbl{margin:0;max-width:none;font-weight:600;font-size:max(14px,calc(var(--u)*26));line-height:1.18;color:#fff}
+.imp-card .imp-f{margin:0;padding-top:max(8px,calc(var(--u)*14));border-top:1px solid rgba(253,243,224,.32);font-weight:600;font-size:max(15px,calc(var(--u)*28));line-height:1.2;color:#fff}
+.imp-card .imp-f b{font-weight:800;color:var(--teal)}
+/* entrada en cascada, como los bloques de las pantallas propias */
+.js .imp-card>*,.js .imp-card .imp-g>*{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .imp-card.in>*,.js .imp-card.in .imp-g>*{opacity:1;transform:none}
+.js .imp-card.in .imp-g>:nth-child(1){transition-delay:.12s}.js .imp-card.in .imp-g>:nth-child(2){transition-delay:.22s}.js .imp-card.in .imp-g>:nth-child(3){transition-delay:.32s}.js .imp-card.in .imp-g>:nth-child(4){transition-delay:.42s}
+.js .imp-card.in .imp-f{transition-delay:.5s}
+
+/* --- cierre: la ciudad con la marca al centro --- */
+.imp-end::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(0,26,37,.8)} /* v201: capa azul del original (0,84) */
+.imp-end-in{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px))}
+.endcard .imp-end-in img{width:min(1100px,72vw);height:auto;filter:drop-shadow(0 2px 30px rgba(3,24,32,.5))}
+
+/* --- de 761 a 1100 px: tarjeta más ancha --- */
+@media (max-width:1100px) and (min-width:761px){
+  .imp-ax .axis-name{max-width:34vw}
+  .imp-name .names b{font-size:clamp(30px,4.2vw,46px)}
+  .imp-card{width:min(100%,60vw)}
+}
+/* --- celular: el título del eje arriba y la tarjeta abajo con fondo oscuro (como #13) --- */
+@media (max-width:760px){
+  .imp-icons{height:30svh;right:12px;opacity:.9}
+  .imp-hero h1 .a{font-size:clamp(44px,13vw,64px)}
+  .imp-hero h1 .c{font-size:clamp(22px,6.4vw,30px)}
+  .imp-logos{height:auto;padding-block:14px calc(14px + env(safe-area-inset-bottom,0px));flex-direction:column;align-items:flex-start;gap:12px}
+  .imp-logos img{height:42px;max-width:100%}.imp-logos img+img{height:auto;width:min(calc(100% - 84px),300px)} /* deja lugar a los botones de avance, abajo a la derecha */
+  .imp-name .names b{font-size:clamp(28px,8.6vw,42px)}
+  .imp-name .names b small{font-size:16px}
+  .imp-card{width:100%;padding:14px;gap:10px;border-radius:26px 26px 26px 0;background:rgba(4,22,30,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .imp-card .imp-main{padding:14px;grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .imp-card .imp-main .num{font-size:clamp(40px,13vw,54px)}
+  .imp-card .imp-main .lbl{font-size:16px}
+  .imp-card :is(.num,.yr),.imp-card .imp-w .num{font-size:clamp(26px,8vw,34px)}
+  .imp-card .lbl{font-size:14px}
+  .imp-card .imp-f{font-size:15px}
+}
+
+/* v214 · márgenes laterales más generosos (a pedido, revisado en 1288×1008): títulos, tarjetas, logos e íconos a la misma distancia de los bordes; en 4:3 el título y los íconos se achican un poco para no encimarse */
+@media (min-width:761px){
+  :root{--imp-g:max(5.6vw,56px)}
+  .imp-hero .hero-copy{padding-left:max(var(--imp-g),env(safe-area-inset-left,0px));padding-right:max(var(--imp-g),env(safe-area-inset-right,0px))}
+  .imp-hero h1 .a{font-size:clamp(52px,8.6vw,170px)}
+  .imp-icons{right:var(--imp-g);height:min(64svh,760px,36vw)}
+  .imp-logos{padding-inline:max(var(--imp-g),env(safe-area-inset-left,0px)) max(var(--imp-g),env(safe-area-inset-right,0px))}
+  .axis.imp-ax .steps.gut{padding-left:max(var(--imp-g),env(safe-area-inset-left,0px));padding-right:max(var(--imp-g),env(safe-area-inset-right,0px))}
+  .axis.right.mid.imp-ax .axis-name{left:max(var(--imp-g),env(safe-area-inset-left,0px))}
+}
+/* v214 · pantallas más cuadradas que 3:2 (1288×1008, 4:3): el nombre de la herramienta un poco menor y separado de la tarjeta */
+@media (min-width:761px) and (max-aspect-ratio:3/2){
+  .imp-name .names b{font-size:clamp(34px,4.5vw,104px)}
+  .imp-ax .axis-name{max-width:calc(48vw - var(--imp-g) - 32px)}
+}

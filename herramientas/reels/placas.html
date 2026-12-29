@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Placas Neuquén vive 1080×1350</title>
+<style>
+/* Placa 1080×1350 de «Neuquén vive» (estética del informe de Rendición: Manrope, marino #03394D, turquesa #05AEB5, crema #FDF3E0).
+   Cada elemento con id se captura solo (capturar.mjs) como PNG transparente de 1080×1350; ffmpeg los anima sobre el video. */
+:root{--navy:#03394D;--teal:#05AEB5;--cream:#FDF3E0;--top:520px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:transparent;overflow:hidden}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--cream);letter-spacing:-.025em;position:relative;-webkit-font-smoothing:antialiased}
+.only *{visibility:hidden}
+.only .show,.only .show *{visibility:visible}
+#panel{position:absolute;left:0;right:0;top:var(--top);bottom:0;background:var(--navy);border-radius:110px 110px 0 0}
+#panel.show{visibility:visible}
+.pad{position:absolute;left:110px;right:90px}
+#logo{position:absolute;right:90px;top:calc(var(--top) + 70px);width:210px}
+#kick{top:calc(var(--top) + 72px);font-size:52px;font-weight:500;line-height:1.1}
+#title{top:calc(var(--top) + 150px);font-size:118px;font-weight:800;line-height:.98;letter-spacing:-.045em;color:var(--teal)}
+.b{font-size:38px;font-weight:500;line-height:1.2;padding-left:44px;letter-spacing:-.02em}
+.b b{font-weight:800}
+.b::before{content:"";position:absolute;left:4px;top:.5em;width:13px;height:13px;border-right:4px solid var(--cream);border-top:4px solid var(--cream);transform:rotate(45deg) translateY(-6px);border-radius:1px}
+#amt{font-size:118px;font-weight:800;color:var(--teal);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+#inv{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.gym{display:flex;gap:34px;align-items:center}
+.gym .n{font-size:132px;font-weight:800;color:var(--teal);line-height:.9;letter-spacing:-.05em}
+.gym .t{font-size:34px;font-weight:700;line-height:1.1;margin-left:-14px}
+.gym .l{border-left:4px solid var(--teal);padding-left:26px;font-size:31px;font-weight:600;line-height:1.28;letter-spacing:-.015em}
+</style></head><body>
+<div id="panel"></div>
+<img id="logo" src="../../scroll/img/marca/neuquen-vive.png" alt="Neuquén vive">
+<script>
+const NBSP=' ';
+const P={
+ 40:{top:520,kick:'Superarse →',title:'7 natatorios',
+  b:['<b>1 olímpico</b> en Neuquén capital,<br>para 1.000 espectadores','<b>6 semiolímpicos:</b> Andacollo,<br>Rincón de los Sauces, Zapala, Plaza Huincul,<br>Piedra del Águila y San Martín de los Andes'],
+  amt:134000,ys:{b:[560,730],amt:1090}},
+ 41:{top:470,kick:'Disfrutar →',title:'10 paseos<br>costeros',tsize:100,bsize:36,
+  b:['<b>34 km</b> de paseos costeros','<b>En 10 localidades:</b> Villa Traful, Las Coloradas, Aluminé, Centenario, Andacollo, Plottier, Moquehue, Senillosa, Neuquén Capital y El Chocón'],
+  amt:131800,ys:{b:[560,690],amt:1090}},
+ 42:{top:440,kick:'Expresarse →',title:'25 Centros Deportivos<br>Comunitarios',tsize:78,bsize:36,
+  b:['<b>12</b> en ejecución y <b>13</b> a ejecutar','<b>34.500 m²</b> en todas las regiones'],
+  gym:true,amt:138000,ys:{b:[560,640],gym:760,amt:1100}}
+};
+const q=new URLSearchParams(location.search),k=q.get('p')||'40',D=P[k];
+document.documentElement.style.setProperty('--top',D.top+'px');
+const root=document.body;
+function mk(id,cls,html,top,extra){const e=document.createElement('div');e.id=id;e.className=cls;e.innerHTML=html;e.style.top=top+'px';if(extra)Object.assign(e.style,extra);root.appendChild(e);return e}
+const T=D.top;
+mk('kick','pad',D.kick,T+72);
+const ti=mk('title','pad',D.title,T+150);if(D.tsize)ti.style.fontSize=D.tsize+'px';
+const tH=ti.getBoundingClientRect().height;
+let y=T+150+tH+(D.tsize?36:46);
+D.b.forEach((h,i)=>{const e=mk('b'+(i+1),'pad b',h,y);if(D.bsize)e.style.fontSize=D.bsize+'px';y+=e.getBoundingClientRect().height+(D.bsize?24:30)});
+if(D.gym){const e=mk('gym','pad gym','<div class="n">116</div><div class="t">gimnasios<br>en total</div><div class="l">CDC<br>Gimnasios de mediano y alto rendimiento<br>SUM<br>Gimnasios escolares</div>',y+6);y+=e.getBoundingClientRect().height+34}
+// monto fijo al pie, con «M» (espacio duro) y «de inversión»
+const fmt=n=>n.toLocaleString('es-AR');
+const amtTop=Math.max(y+10,1350-90-118);
+const am=mk('amt','pad','',amtTop);
+window.setAmt=function(n){am.textContent='$'+NBSP+fmt(n)+NBSP+'M'};
+setAmt(D.amt);
+const wFinal=(function(){const r=document.createRange();r.selectNodeContents(am);return r.getBoundingClientRect().right})();
+mk('inv','pad','de inversión',amtTop+118-40-6,{left:(wFinal+18)+'px',right:'auto'});
+window.LAYERS=['panel','logo','kick','title',...D.b.map((_,i)=>'b'+(i+1)),...(D.gym?['gym']:[]),'amt','inv'];
+window.AMT=D.amt;window.META={top:D.top,amtTop,bottom:amtTop+118};
+</script></body></html>

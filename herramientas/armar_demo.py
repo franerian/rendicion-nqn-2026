@@ -7,6 +7,7 @@ uso: armar_demo.py SALIDA_DIR [--completo]
   - copia solo las imágenes y videos que esas pantallas usan;
   - baja la tipografía Manrope (latín y latín extendido, variable 300–800) y la usa desde la carpeta, sin Google Fonts;
   - agrega «Abrir presentacion.bat» (Edge o Chrome a pantalla completa, perfil aparte) y LEEME.txt.
+  - PAGINA=impulsa.html (con --completo): arma el paquete de esa página aparte (scroll/impulsa.html, que ya trae su <!doctype>) → Presentacion-impulsa.zip.
 Hace falta internet SOLO al armar el paquete (para bajar la fuente)."""
 import os, re, shutil, subprocess, sys, urllib.request, zipfile
 
@@ -14,11 +15,16 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(AQUI, '..', 'scroll')
 COMPLETO = '--completo' in sys.argv
 OUT = os.path.abspath([a for a in sys.argv[1:] if not a.startswith('--')][0])
-NOMBRE = 'Presentacion-completa' if COMPLETO else 'Presentacion-demo'
+PAGINA = os.environ.get('PAGINA', '')   # p. ej. impulsa.html; vacío = el informe
+assert not PAGINA or COMPLETO, 'PAGINA solo con --completo'
+NOMBRE = ('Presentacion-' + PAGINA.replace('.html', '') if PAGINA else 'Presentacion-completa') if COMPLETO else 'Presentacion-demo'
 RAIZ = os.path.join(OUT, NOMBRE)
 PRES = os.path.join(RAIZ, 'Presentacion')
 
-html = open(os.path.join(SRC, 'informe-scroll.html'), encoding='utf-8').read()
+html = open(os.path.join(SRC, PAGINA or 'informe-scroll.html'), encoding='utf-8').read()
+if PAGINA:  # las páginas aparte ya traen su <!doctype html><html>: se quita porque abajo se vuelve a poner
+    html, n = re.subn(r'\A<!doctype html>\s*<html lang="es(?:-AR)?">\s*', '', html, flags=re.I)
+    assert n == 1, 'la página aparte no empieza con <!doctype html><html lang="es">'
 
 # ---- cortar: se queda hasta el final de la sección del giro (#giro) y se saca lo que va después, hasta </main> ----
 if not COMPLETO:
@@ -29,7 +35,9 @@ if not COMPLETO:
 
 # ---- tipografía local ----
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
-req = urllib.request.Request('https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap', headers={'User-Agent': UA})
+# /comunidad usa DM Sans; el informe y las demás páginas, Manrope
+FUENTE, FAMILIA = ('dmsans', 'DM+Sans:opsz,wght@9..40,300..900') if 'family=DM+Sans' in html else ('manrope', 'Manrope:wght@300..800')
+req = urllib.request.Request('https://fonts.googleapis.com/css2?family=%s&display=swap' % FAMILIA, headers={'User-Agent': UA})
 css = urllib.request.urlopen(req, timeout=30).read().decode()
 os.makedirs(os.path.join(PRES, 'fonts'), exist_ok=True)
 bloques = re.findall(r'/\* ([a-z\-]+) \*/\s*(@font-face \{.*?\})', css, re.S)
@@ -39,19 +47,22 @@ for sub, b in bloques:
         continue
     url = re.search(r'url\((https://[^)]+)\)', b).group(1)
     data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=30).read()
-    fn = 'manrope-%s.woff2' % sub
+    fn = '%s-%s.woff2' % (FUENTE, sub)
     open(os.path.join(PRES, 'fonts', fn), 'wb').write(data)
     out_css.append('/* %s */\n%s' % (sub, b.replace(url, fn)))
 assert len(out_css) == 2
-open(os.path.join(PRES, 'fonts', 'manrope.css'), 'w', encoding='utf-8').write('\n'.join(out_css) + '\n')
-viejo = re.search(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\s*<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^>]*>', html)
+open(os.path.join(PRES, 'fonts', FUENTE + '.css'), 'w', encoding='utf-8').write('\n'.join(out_css) + '\n')
+viejo = re.search(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\s*<link (?:rel="stylesheet" )?href="https://fonts.googleapis.com/css2[^>]*>', html)
 assert viejo
-html = html.replace(viejo.group(0), '<link rel="stylesheet" href="fonts/manrope.css">')
+html = html.replace(viejo.group(0), '<link rel="stylesheet" href="fonts/%s.css">' % FUENTE)
 assert 'fonts.googleapis' not in html and 'fonts.gstatic' not in html
 
 # ---- medios que usan las pantallas que quedaron ----
 pat = re.compile(r'(?:img|video)/[A-Za-z0-9_./%\-]+\.(?:jpg|jpeg|png|webp|svg|gif|avif|mp4|webm)', re.I)
 refs = sorted(set(pat.findall(html)))
+if PAGINA and PAGINA != 'comunidad.html':  # el CSS y el script copiados del informe nombran videos que la página aparte no usa: solo van los que están en su cuerpo
+    cuerpo = html[html.index('<body>'):html.index('<script>', html.index('<body>'))]
+    refs = [r for r in refs if not r.lower().endswith(('.mp4', '.webm')) or r in cuerpo]
 faltan = [r for r in refs if not os.path.isfile(os.path.join(SRC, r))]
 assert not faltan, faltan
 total = 0
@@ -90,7 +101,15 @@ start "" "%PAGINA%"
 '''
 open(os.path.join(RAIZ, 'Abrir presentacion.bat'), 'w', encoding='ascii', newline='').write(bat.replace('\n', '\r\n'))
 
-leeme = '''PRESENTACION · RENDICION DE CUENTAS (%s)
+CONSULTA = '''   Consulta rapida (para el que presenta):  1 = cuadro 2030,  2 = Fondos soberanos,  3 = cuadro RIGI.
+   La misma tecla (o Esc) lo cierra y la presentacion sigue en el mismo punto.
+'''
+if PAGINA == 'comunidadv1.html':  # sus accesos rápidos son otros
+    CONSULTA = '''   Accesos rapidos:  1 = De Vaca Muerta al campo,  2 = Fondos soberanos,  3 = cuadro RIGI,
+   4 = video GNL,  5 = video nuevos accesos (con sonido). La misma tecla (o Esc) cierra.
+   Con un video abierto, la barra espaciadora pausa.
+'''
+leeme = '''%s (%s)
 ================================================================
 
 Funciona SIN internet. Esta carpeta es todo lo que hace falta.
@@ -106,18 +125,16 @@ Para moverse
    Avanzar:  flecha derecha / flecha abajo / barra espaciadora / rueda del mouse
    Volver:   flecha izquierda / flecha arriba
    Salir:    Alt + F4
-   Consulta rapida (para el que presenta):  1 = cuadro 2030,  2 = Fondos soberanos,  3 = cuadro RIGI.
-   La misma tecla (o Esc) lo cierra y la presentacion sigue en el mismo punto.
-
+%s
 Si el .bat no abre nada: abrir con doble clic  Presentacion\\index.html  (se ve en cualquier
 navegador; para pantalla completa, tecla F11).
 
 Para probar antes de presentar
    - Desconectar el wifi y abrir la presentacion: tiene que verse igual (letra incluida).
    - Pasar las pantallas con las flechas y mirar que los videos arranquen.
-   - Probar en la pantalla o proyector real (la presentacion esta pensada para 2160 x 1080).
+   - Probar en la pantalla o proyector real (la presentacion esta pensada para %s).
 '''
-open(os.path.join(RAIZ, 'LEEME.txt'), 'w', encoding='utf-8-sig', newline='').write((leeme % ('COMPLETA: todas las pantallas' if COMPLETO else 'DEMO: primeras 10 pantallas')).replace('\n', '\r\n'))
+open(os.path.join(RAIZ, 'LEEME.txt'), 'w', encoding='utf-8-sig', newline='').write((leeme % ({'varvarco.html': 'VARVARCO · OBRAS EN LA REGION ALTO NEUQUEN', 'impulsa.html': 'NEUQUEN IMPULSA', 'comunidad.html': 'PRESENTACION · RENDICION DE CUENTAS (COMUNIDAD)', 'comunidadv1.html': 'PRESENTACION · RENDICION DE CUENTAS (COMUNIDAD)', 'comunidadv2.html': 'PRESENTACION · UN MISMO RUMBO (COMUNIDAD)'}.get(PAGINA, 'PRESENTACION · RENDICION DE CUENTAS'), 'COMPLETA: todas las pantallas' if COMPLETO else 'DEMO: primeras 10 pantallas', '' if PAGINA and PAGINA not in ('comunidad.html', 'comunidadv1.html', 'comunidadv2.html') else CONSULTA, '2688 x 1008' if PAGINA == 'impulsa.html' else '2160 x 1080')).replace('\n', '\r\n'))
 
 # ---- zip ----
 zpath = os.path.join(OUT, NOMBRE + '.zip')
