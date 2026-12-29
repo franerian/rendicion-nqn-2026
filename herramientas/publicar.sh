@@ -8,6 +8,8 @@
 #                         calienta el CDN y verifica.
 #   --pantallas "20 36"   además mide esas pantallas en el sitio vivo (1440×900).
 #   --forzar              sigue aunque la revisión del HTML marque algo.
+#   --nota "texto"        qué cambiaste (queda en el commit de GitHub y en los datos de la publicación en Vercel).
+#   (antes de publicar guarda lo tuyo en GitHub y trae lo de la otra persona; SIN_GIT=1 lo saltea)
 # Si termina con «TODO OK» se puede avisar al usuario.
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 RAIZ="$(cd "$AQUI/.." && pwd)"
@@ -22,13 +24,15 @@ SIN_DEPLOY=0
 SOLO_VIVO=0
 PANTALLAS=""
 FORZAR=0
+NOTA=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --sin-deploy) SIN_DEPLOY=1 ;;
     --solo-vivo) SOLO_VIVO=1 ;;
     --pantallas) PANTALLAS="$2"; shift ;;
     --forzar) FORZAR=1 ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    --nota) NOTA="$2"; shift ;;
+    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
     *) echo "opción desconocida: $1"; exit 2 ;;
   esac
   shift
@@ -37,6 +41,13 @@ mkdir -p "$LOGS" "$(dirname "$STAGING")"
 FALLAS=0
 VERCEL_BIN="${VERCEL_BIN:-vercel}"   # (para probar el script sin publicar: un «vercel» simulado)
 paso() { echo; echo "== $1  (${SECONDS} s)"; }
+
+GIT_COMMIT=""; GIT_AUTOR=""
+if [ "$SOLO_VIVO" = 0 ] && [ "$SIN_DEPLOY" = 0 ] && [ "${SIN_GIT:-0}" != 1 ]; then
+  paso "0. Guardar en GitHub y traer lo de la otra persona"
+  . "$AQUI/lib/sincronizar_git.sh"
+  sincronizar_git "$RAIZ" "$NOTA" || exit 1
+fi
 
 if [ "$SOLO_VIVO" = 0 ]; then
   paso "1. Armar la carpeta y revisar el HTML"
@@ -53,7 +64,8 @@ if [ "$SOLO_VIVO" = 0 ]; then
     "$VERCEL_BIN" link --yes --project "$PROYECTO" --scope "$EQUIPO" > "$LOGS/link.log" 2>&1 || { cat "$LOGS/link.log"; exit 1; }
   fi
   LOG="$LOGS/deploy-$(date +%Y%m%d-%H%M%S).log"
-  "$VERCEL_BIN" deploy --prod --yes --scope "$EQUIPO" > "$LOG" 2>&1
+  META=(); [ -n "$GIT_COMMIT" ] && META=(--meta "commit=$GIT_COMMIT" --meta "autor=$GIT_AUTOR" --meta "nota=${NOTA:-sin nota}")
+  "$VERCEL_BIN" deploy --prod --yes --scope "$EQUIPO" "${META[@]}" > "$LOG" 2>&1
   if ! python3 -I "$AQUI/lib/parse_deploy.py" "$LOG"; then tail -25 "$LOG"; exit 1; fi
   cd "$RAIZ" || exit 1
 elif [ ! -f "$STAGING/index.html" ]; then
